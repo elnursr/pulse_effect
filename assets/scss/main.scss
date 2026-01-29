@@ -1,0 +1,111 @@
+@import "reset";
+@import "pulse";
+@import "utility";
+
+.wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image: url("../media/image.jpg");
+    background-size: cover;
+    background-position: center;
+
+    &::before {
+        @include after_before;
+        background-color: rgba(0, 0, 0, .5);
+    }
+
+    .pulse {
+        position: relative;
+        margin: 85px;
+
+        &--ripple,
+        .fab {
+            @include resize_pulse(95px, 95px);
+            border-radius: 100%;
+        }
+
+        &--ripple {
+            @include after_before;
+            position: absolute;
+            animation: pulse_effect 3.5s linear infinite forwards;
+        }
+
+        &--ripple-1 {
+            animation-delay: 0s;
+        }
+
+        &--ripple-2 {
+            animation-delay: 1s;
+        }
+
+        &--ripple-3 {
+            animation-delay: 3s;
+        }
+
+        .fab {
+            position: relative;
+            cursor: pointer;
+            text-align: center;
+            line-height: 95px;
+            font-size: 2.7em;
+            z-index: 7;
+            color: rgb(255, 255, 255);
+
+            &.fa-windows {
+                background-color: $windiws_10_color;
+            }
+
+            &.fa-ubuntu {
+                background-color: $ubuntu_color;
+            }
+
+            &.fa-apple {
+                background-color: $apple_color;
+            }
+        }
+
+        // &--windows {
+        //     order: 2;
+        //     background-color: $windiws_10_color;
+        // }
+
+        // &--ubuntu {
+        //     order: 1;
+        //     background-color: $ubuntu_color;
+        // }
+
+        // &--apple {
+        //     order: 0;
+        //     background-color: $apple_color;
+        // }
+
+        // &::after,
+        // &::before,
+        // &--ripple::after,
+        // &--ripple::before {
+        //     @include after_before;
+        //     z-index: -1;
+        //     border-radius: 100%;
+        //     transition: transform .5s, background-color .5s;
+        //     animation: pulse_effect 3.5s linear infinite forwards;
+        // }
+
+        // &::before {
+        //     animation-delay: 0s;
+        // }
+
+        // &::after {
+        //     animation-delay: 1s;
+        // }
+
+        // &--ripple::after {
+        //     animation-delay: 3s;
+        // }
+
+        // &--ripple::before {
+        //     animation-delay: 5s;
+        // }
+    }
+}

@@ -1,0 +1,13 @@
+@import "colors";
+
+@keyframes pulse_effect {
+    0% {
+        transform: scale(0);
+        background-color: $pulse_color_alpha_3;
+    }
+
+    100% {
+        transform: scale(2.1);
+        background-color: $pulse_color_alpha_0;
+    }
+}
